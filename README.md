@@ -168,6 +168,31 @@ python inference.py --method test
 - Training cần GPU để chạy hiệu quả (có thể dùng CPU nhưng sẽ chậm)
 - Video test được giữ lại hoàn toàn và chỉ dùng cho inference cuối cùng
 
+## Troubleshooting
+
+### Lỗi NumPy version compatibility
+
+Nếu gặp lỗi:
+```
+AttributeError: _ARRAY_API not found
+ImportError: numpy.core.multiarray failed to import
+```
+
+**Giải pháp:**
+```bash
+# Cách 1: Chạy script fix tự động
+python fix_numpy.py
+
+# Cách 2: Fix thủ công
+pip install 'numpy>=1.24.0,<2.0.0' --upgrade
+```
+
+Sau đó restart Python kernel/session và chạy lại training.
+
+### Lỗi CUDA/GPU
+
+Nếu không có GPU, script sẽ tự động sử dụng CPU. Training trên CPU sẽ chậm hơn nhiều.
+
 ## Tham khảo
 
 Xem `document.md` để biết chi tiết kỹ thuật về strategy và implementation.
